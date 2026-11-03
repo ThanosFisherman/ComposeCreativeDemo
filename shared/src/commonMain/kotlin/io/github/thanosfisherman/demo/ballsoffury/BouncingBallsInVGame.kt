@@ -162,7 +162,7 @@ fun BouncingBallsInVGame(
                         currentSpeedIndex = speedIndex
                         BouncingBallsConfig.ANGULAR_SPEED_DEG_PER_SEC = when (speedIndex) {
                             0 -> {
-                                ballSpeed = "MEDIUM"; 120f
+                                ballSpeed = "MEDIUM"; 118f
                             }
 
                             1 -> {
