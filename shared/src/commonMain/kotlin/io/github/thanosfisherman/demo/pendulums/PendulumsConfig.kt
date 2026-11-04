@@ -38,4 +38,7 @@ object PendulumsConfig {
     const val LONG_SPEED_MODIFIER_MAX = 0.4f
     const val LONG_SPEED_MODIFIER_MIN = 0.2f
     const val BIG_PENDULUM_RADIUS = 24f
+
+    const val GUIDE_GLOW_PER_CROSSING = 0.9f  // how much one crossing brightens the line
+    const val GUIDE_GLOW_DECAY_PER_SEC = 2f
 }

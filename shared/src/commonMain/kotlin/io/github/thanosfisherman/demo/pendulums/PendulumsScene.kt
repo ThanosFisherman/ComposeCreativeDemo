@@ -8,6 +8,7 @@ import io.github.thanosfisherman.demo.audioUtils.MusicIntervals
 import io.github.thanosfisherman.demo.generateStars
 import io.github.thanosfisherman.demo.mapRange
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.BIG_PENDULUM_RADIUS
+import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.GUIDE_LINE_COLOR
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.LONG_SPEED_MODIFIER_MAX
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.LONG_SPEED_MODIFIER_MIN
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.LONG_THREAD_LENGTH_MAX_FRACTION
@@ -28,7 +29,10 @@ class PendulumScene(
     val balls: List<PendulumBall>,
     val bigBalls: List<PendulumBall>,
     val stars: List<Star>
-)
+) {
+    var guideGlow = 0f // 0..1, bumped on every center crossing, decays over time
+    var guideColor = GUIDE_LINE_COLOR
+}
 
 fun buildPendulumsScene(size: Size, pendulumCount: Int, bigBallsCount: Int): PendulumScene {
     val count = pendulumCount.coerceAtLeast(1)

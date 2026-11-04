@@ -9,10 +9,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import io.github.thanosfisherman.demo.audioUtils.MusicIntervals
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.ANGULAR_SPEED_RAD_PER_SEC
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.BIG_ANGULAR_SPEED_RAD_PER_SEC
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.BIG_MAX_SWING_DEG
+import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.GUIDE_GLOW_DECAY_PER_SEC
+import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.GUIDE_GLOW_PER_CROSSING
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.GUIDE_LINE_COLOR
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.MAX_SWING_DEG
 import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.PENDULUM_STROKE_WIDTH
@@ -24,6 +27,7 @@ import io.github.thanosfisherman.demo.pendulums.PendulumsConfig.THREAD_COLOR
 import io.github.thanosfisherman.demo.toRadians
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 import kotlin.random.Random
 import kotlin.time.Clock
@@ -52,10 +56,19 @@ class PendulumsSim(val scene: PendulumScene?) {
         val crossedCenter = ball.previousSwingRad * swingRad < 0f
         if (crossedCenter) {
             ball.pulse = 1f
-            if (isBigBall)
+            if (isBigBall) {
                 onCrossedCenterBig(ball.pitch)
-            else
+                scene?.let { s ->
+                    //blend colors
+                    val newGlow = min(1f, s.guideGlow + GUIDE_GLOW_PER_CROSSING)
+                    val share =
+                        (newGlow - s.guideGlow) / newGlow   // 1.0 when the line was dark, smaller as it gets brighter
+                    s.guideColor = lerp(s.guideColor, ball.color, share)
+                    s.guideGlow = newGlow
+                }
+            } else {
                 onCrossedCenterSmall(ball.pitch)
+            }
         }
 
         ball.previousSwingRad = swingRad
@@ -100,6 +113,7 @@ class PendulumsSim(val scene: PendulumScene?) {
             }
             s.balls.forEach { updateBall(it, s.pivot, dt, false, onCrossedCenterSmall, onCrossedCenterBig) }
             s.bigBalls.forEach { updateBall(it, s.pivot, dt, true, onCrossedCenterSmall, onCrossedCenterBig) }
+            s.guideGlow = max(0f, s.guideGlow - dt * GUIDE_GLOW_DECAY_PER_SEC)
         }
     }
 }
@@ -110,12 +124,20 @@ fun DrawScope.drawBackground() {
     drawRect(color = Color.Black)
 }
 
-fun DrawScope.drawGuideLines(pivot: Offset, size: Size) {
+fun DrawScope.drawGuideLines(pivot: Offset, size: Size, glow: Float, crossColor: Color) {
+    val top = Offset(pivot.x, 0f)
+    val bottom = Offset(pivot.x, size.height)
+
+    if (glow > 0.02f) {
+        // wide soft halo, then a tighter brighter band on top of it
+        drawLine(crossColor.copy(alpha = 0.22f * glow), top, bottom, strokeWidth = 9f)
+        drawLine(crossColor.copy(alpha = 0.5f * glow), top, bottom, strokeWidth = 5f)
+    }
     drawLine(
-        color = GUIDE_LINE_COLOR,
-        start = Offset(pivot.x, 0f),
-        end = Offset(pivot.x, size.height),
-        strokeWidth = 1.5f,
+        color = lerp(GUIDE_LINE_COLOR, crossColor, glow),
+        start = top,
+        end = bottom,
+        strokeWidth = 1.5f + glow * 2.5f,
     )
     drawLine(
         color = GUIDE_LINE_COLOR,

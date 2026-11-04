@@ -38,7 +38,7 @@ fun PendulumsDemo(
     val virtualSize = if (isPortrait) VIRTUAL_SIZE_PORTRAIT else VIRTUAL_SIZE_LANDSCAPE
     val gameLoopState = rememberGameLoopState()
 
-    LaunchedEffect(pendulumCount, isPortrait) {
+    LaunchedEffect(pendulumCount, bigPendulumCount, isPortrait) {
         scene = buildPendulumsScene(virtualSize, pendulumCount, bigPendulumCount)
         pendulumSim = PendulumsSim(scene)
     }
@@ -64,7 +64,7 @@ fun PendulumsDemo(
                 translate(left = offsetX, top = offsetY) {
                     scale(fitScale, fitScale, pivot = Offset.Zero) {
                         drawStars(s.stars)
-                        drawGuideLines(s.pivot, virtualSize)
+                        drawGuideLines(s.pivot, virtualSize, s.guideGlow, s.guideColor)
                         s.balls.forEach { drawThread(s.pivot, it) }
                         s.balls.forEach { drawPendulumBall(it) }
                         s.bigBalls.forEach { drawThread(s.pivot, it) }
