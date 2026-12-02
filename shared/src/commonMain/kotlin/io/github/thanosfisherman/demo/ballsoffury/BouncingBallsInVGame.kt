@@ -50,10 +50,6 @@ private fun updateBall(bouncingBall: BouncingBall, dt: Float, onBounce: (Float) 
     bouncingBall.pulse = max(0f, bouncingBall.pulse - dt * BouncingBallsConfig.PULSE_DECAY_PER_SEC)
 }
 
-private fun DrawScope.drawBackground() {
-    drawRect(color = Color.Black)
-}
-
 private fun DrawScope.drawWall(wall: Wall) {
     drawLine(color = BouncingBallsConfig.WALL_COLOR, start = wall.p1, end = wall.p2, strokeWidth = 2f)
 }
@@ -181,7 +177,6 @@ fun BouncingBallsInVGame(
                 }
             },
             onDraw = {
-                drawBackground() // fills the whole actual canvas — doubles as the viewport's letterbox/pillarbox color
                 drawNebula(nebula)
                 val s = bouncingBallsScene ?: return@GameLoopCanvas
                 if (size.width <= 0f || size.height <= 0f) return@GameLoopCanvas

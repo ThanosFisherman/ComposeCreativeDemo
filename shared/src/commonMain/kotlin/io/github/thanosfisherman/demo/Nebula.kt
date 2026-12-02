@@ -3,6 +3,7 @@ package io.github.thanosfisherman.demo
 
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 
 /*
@@ -102,7 +103,7 @@ expect fun createNebulaShader(): NebulaShader
 
 /** Owns the compiled shader and the animation clock. Create once with remember { Nebula() }. */
 class Nebula {
-    private val shader = createNebulaShader()
+    private val shader by lazy { createNebulaShader() }
     private var time = 0f
 
     /** Call once per frame from onUpdate — NOT from onDraw, which can run more than once per frame. */
@@ -113,9 +114,8 @@ class Nebula {
     internal fun brush(size: Size): Brush? = shader.brush(size, time)
 }
 
-/** Fills the whole canvas with the nebula. Draws nothing when shaders are unsupported, so whatever
- *  plain background you drew first (e.g. black) acts as the fallback. */
+/** Fills the whole canvas with the nebula, or black when shaders are unsupported. */
 fun DrawScope.drawNebula(nebula: Nebula) {
-    val brush = nebula.brush(size) ?: return
-    drawRect(brush = brush)
+    val brush = nebula.brush(size)
+    if (brush == null) drawRect(color = Color.Black) else drawRect(brush = brush)
 }
