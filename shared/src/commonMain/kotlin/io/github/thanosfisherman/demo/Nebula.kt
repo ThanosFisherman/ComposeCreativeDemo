@@ -76,7 +76,7 @@ half4 main(float2 fragCoord) {
     // Detailed cloud layer still uses 4 octaves so it doesn't band.
     float cloud = fbm4(uv * 2.2 + warp * 1.4 + float2(-t * 0.5, t));
 
-    float density = smoothstep(0.43, 0.82, cloud);
+    float density = smoothstep(0.38, 0.82, cloud);
 
     // Turquoise palette
     float3 deepTeal  = float3(0.0, 0.0, 0.0);
@@ -87,8 +87,9 @@ half4 main(float2 fragCoord) {
     float3 col = mix(deepTeal, midTeal, density);
     col = mix(col, cyan, density * 0.7);
     col = mix(col, paleAqua, smoothstep(0.80, 1.0, cloud) * 0.5);
-
     col *= 0.55;
+    float dither = (hash(floor(fragCoord)) - 0.5) / 255.0;
+    col = clamp(col + dither, 0.0, 1.0);
 
     return half4(half3(col), 1.0);
 }
