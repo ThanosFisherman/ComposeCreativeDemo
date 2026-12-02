@@ -31,6 +31,7 @@ import io.github.thanosfisherman.demo.swarm.SwarmDemo
 class MainActivity : ComponentActivity() {
 
     private lateinit var audioManager: AudioManager
+    private lateinit var nebula: Nebula
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -38,6 +39,7 @@ class MainActivity : ComponentActivity() {
 
         initializeAudioManager(this)
         audioManager = getAudioManager()
+        nebula = Nebula()
 
         setContent {
 
@@ -82,7 +84,7 @@ class MainActivity : ComponentActivity() {
                                 LaunchedEffect(Unit) {
                                     audioManager.playMusic(MusicTrack.BouncingBalls)
                                 }
-                                BouncingBallsInVGame(onBounce = { freq ->
+                                BouncingBallsInVGame(nebula = nebula, onBounce = { freq ->
                                     audioManager.playSound(SoundTrack.BouncingBalls, 0.42f, freq)
                                 })
                             }
@@ -132,5 +134,5 @@ fun StartOverlay(onStart: () -> Unit) {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    BouncingBallsInVGame()
+    BouncingBallsInVGame(nebula = Nebula())
 }

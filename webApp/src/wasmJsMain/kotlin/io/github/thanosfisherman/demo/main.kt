@@ -31,6 +31,7 @@ import org.w3c.dom.events.Event
 fun main() {
 
     val audioManager = getAudioManager().also { it.init() }
+    val nebula = Nebula()
 
     ComposeViewport(document.body!!) {
         var started by remember { mutableStateOf(false) }
@@ -63,7 +64,7 @@ fun main() {
                         LaunchedEffect(Unit) {
                             audioManager.playMusic(MusicTrack.BouncingBalls)
                         }
-                        BouncingBallsInVGame(onBounce = { freq ->
+                        BouncingBallsInVGame(nebula = nebula, onBounce = { freq ->
                             audioManager.playSound(SoundTrack.BouncingBalls, 0.42f, freq)
                         })
                     }

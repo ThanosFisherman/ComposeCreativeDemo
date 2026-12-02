@@ -36,6 +36,7 @@ fun main() = application {
 
     val audioManager = remember { getAudioManager() }
     val windowState = rememberWindowState(width = 1280.dp, height = 800.dp)
+    val nebula = remember { Nebula() }
 
     LaunchedEffect(Unit) {
         audioManager.init()
@@ -84,7 +85,7 @@ fun main() = application {
                             LaunchedEffect(Unit) {
                                 audioManager.playMusic(MusicTrack.BouncingBalls)
                             }
-                            BouncingBallsInVGame(onBounce = { freq ->
+                            BouncingBallsInVGame(nebula = nebula, onBounce = { freq ->
                                 audioManager.playSound(SoundTrack.BouncingBalls, 0.42f, freq)
                             })
                         }
@@ -126,5 +127,5 @@ fun StartOverlay(onStart: () -> Unit) {
 @Preview
 @Composable
 fun BouncingBallsInVGamePreview() {
-    BouncingBallsInVGame()
+    BouncingBallsInVGame(nebula = Nebula())
 }

@@ -107,6 +107,7 @@ private fun DrawScope.drawBall(bouncingBall: BouncingBall) {
 fun BouncingBallsInVGame(
     modifier: Modifier = Modifier,
     ballCount: Int = 14,
+    nebula: Nebula,
     onBounce: (freq: Float) -> Unit = {},
 ) {
     var isPortrait by remember { mutableStateOf(false) }
@@ -133,6 +134,7 @@ fun BouncingBallsInVGame(
                 .onSizeChanged { isPortrait = it.height > it.width },
             gameLoopState = gameLoopState,
             onUpdate = { dt ->
+                nebula.update(dt)
                 bouncingBallsScene?.let { s ->
                     timer += dt
 
@@ -180,7 +182,7 @@ fun BouncingBallsInVGame(
             },
             onDraw = {
                 drawBackground() // fills the whole actual canvas — doubles as the viewport's letterbox/pillarbox color
-
+                drawNebula(nebula)
                 val s = bouncingBallsScene ?: return@GameLoopCanvas
                 if (size.width <= 0f || size.height <= 0f) return@GameLoopCanvas
 
