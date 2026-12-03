@@ -22,8 +22,6 @@ import io.github.thanosfisherman.demo.rememberGameLoopState
 import kotlin.math.min
 
 
-// ---------- Composable ----------
-
 @Composable
 fun PendulumsDemo(
     modifier: Modifier = Modifier,

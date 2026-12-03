@@ -9,7 +9,7 @@ object SwarmConfig {
 
     // ---------- Tuning ----------
     const val DEFAULT_BALL_COUNT = 90
-    const val BOUNDARY_RADIUS_FRACTION = 0.50f // of the shorter virtual dimension — leaves a visible margin
+    const val BOUNDARY_RADIUS_FRACTION = 0.48f // of the shorter virtual dimension — leaves a visible margin
     const val BOUNDARY_STROKE_WIDTH = 2f
     const val BALL_BASE_RADIUS = 10f
     const val BALL_RADIUS_VARIATION = 0.6f     // balls range from 0.8x to 1.4x BALL_BASE_RADIUS
